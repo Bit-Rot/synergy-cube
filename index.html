@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1017">
+  <meta name="description" content="A quick draft primer and searchable archetype guide to Caleb Gannon’s Powered Synergy Cube. Find decks by card, keyword or color.">
+  <title>Synergy Cube · Draft Companion</title>
+  <link rel="icon" href="assets/cube.svg">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/horizon.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="cards.js"></script>
+  <script defer src="decks.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m5.5 9 6.5 6.5L18.5 9"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C10 4 6 3.5 2 4v15c4-.7 8 0 10 2 2-2 6-2.7 10-2V4c-4-.5-8 0-10 2Zm0 0v15"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10.5 5.5L12 13 1.5 7.5 12 2ZM2 12l10 5.3L22 12M2 16.5l10 5.3 10-5.3"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16 16 5.5 5.5"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+  </svg>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Caleb Gannon’s <span></span></div>
+      <h1>Synergy Cube</h1>
+      <div class="meta">
+        <img src="assets/cube.svg" width="20" height="20" alt="">Draft Companion
+        <span class="separator"></span>
+        <a href="https://cubecobra.com/cube/list/synergy" target="_blank" rel="noopener">Cube list <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="primer open">
+      <h2><button id="primer-button" aria-expanded="true" aria-controls="advice">
+        <svg class="accent" aria-hidden="true"><use href="#book"/></svg>Draft Primer
+        <svg class="chevron" aria-hidden="true"><use href="#down"/></svg>
+      </button></h2>
+      <div class="fold" id="advice"><div>
+        <ul>
+          <li><strong>The curve is low.</strong> Aim for 12–16 lands instead of 17, including Moxen.</li>
+          <li><strong>Take fixing early.</strong> Pick fetches and duals to cast your one-drops on time.</li>
+          <li><strong>Draft for synergy.</strong> Take a key enabler over an off-color Mox. Unsure? Pick cheap removal.</li>
+        </ul>
+      </div></div>
+    </section>
+    <section class="explorer" aria-labelledby="explore">
+      <div class="explorer-head">
+        <h2 id="explore"><svg class="accent" aria-hidden="true"><use href="#layers"/></svg>Archetype Explorer</h2>
+        <span id="count" role="status"></span>
+      </div>
+      <div class="controls" role="search">
+        <div class="query">
+          <svg aria-hidden="true"><use href="#search"/></svg>
+          <input type="search" id="query" aria-label="Search by card, keyword, or archetype" placeholder="Search by card, keyword, or archetype" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <button type="button" id="clear" aria-label="Clear search" hidden><svg aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+        <button id="filter" aria-label="Filter by color" aria-expanded="false" aria-controls="palette"><svg aria-hidden="true"><use href="#sliders"/></svg></button>
+        <div id="palette" role="group" aria-label="Require all selected colors">
+          <span>Colors</span>
+          <div id="colors"></div>
+          <button id="reset" aria-label="Clear color filters" hidden><svg aria-hidden="true"><use href="#close"/></svg></button>
+        </div>
+      </div>
+      <div id="list"></div>
+      <div id="empty" hidden>
+        <p>No matching archetypes</p>
+        <button id="reset-all">Clear search and filters</button>
+      </div>
+      <noscript>Enable JavaScript to search the archetypes.</noscript>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://calebgannon.com/2022/03/08/introduction-to-my-powered-synergy-cube/" target="_blank" rel="noopener">Caleb’s full guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a href="https://cubecobra.com/cube/list/synergy" target="_blank" rel="noopener">Cube Cobra <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p>Unofficial fan guide to Caleb Gannon’s Powered Synergy Cube. Card images and mana symbols via Cube Cobra and Scryfall.</p>
+    <p>Synergy Cube Draft Companion is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. © Wizards of the Coast LLC.</p>
+  </footer>
+  <dialog id="viewer" aria-labelledby="card-name">
+    <div class="viewer-head">
+      <span id="card-name"></span>
+      <button id="dismiss" aria-label="Close card" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="scan"></div>
+    <div class="viewer-nav">
+      <button id="prev" aria-label="Previous card"><svg aria-hidden="true"><use href="#down"/></svg></button>
+      <span id="position"></span>
+      <button id="next" aria-label="Next card"><svg aria-hidden="true"><use href="#down"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
