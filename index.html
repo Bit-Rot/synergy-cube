@@ -9,10 +9,10 @@
   <link rel="icon" href="assets/cube.svg">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/horizon.webp" as="image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <script defer src="cards.js"></script>
   <script defer src="decks.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -42,28 +42,19 @@
         <svg class="chevron" aria-hidden="true"><use href="#down"/></svg>
       </button></h2>
       <div class="fold" id="advice"><div>
-        <ul class="essentials">
-          <li><strong>Prioritize your first on-color dual.</strong> It lets more fetchlands get either of your colors.</li>
+        <ul>
           <li><strong>Play fewer lands.</strong> The low curve lets most decks run 12–16 lands, counting Moxen.</li>
+          <li><strong>Take fixing early.</strong> Pick fetches and duals to cast your one-drops on time.</li>
           <li><strong>Draft for synergy.</strong> Take an essential combo piece over an off-color Mox.</li>
           <li><strong>Take cheap interaction.</strong> Nearly half the creatures have just one toughness.</li>
           <li><strong>Know what wheels.</strong> Take fixing and removal early. Narrow cards often come back.</li>
+          <li><strong>Play by turn two.</strong> Draft enough one- and two-drops to start your plan or disrupt theirs.</li>
+          <li><strong>Watch for late enablers.</strong> A fifth-pick Aluren or Goblin Bombardment can signal an open archetype.</li>
+          <li><strong>Build in backups.</strong> If one removal spell stops your combo, draft another way to get it going.</li>
+          <li><strong>Go wide.</strong> Board wipes are scarce, so you can often commit more creatures to the board.</li>
+          <li><strong>Value three toughness.</strong> It survives much of the cheap burn and blocks small attackers well.</li>
+          <li><strong>Check your mana costs.</strong> Sol Ring can’t pay for colored one-drops. Count what it can accelerate.</li>
         </ul>
-        <div class="extra-tips">
-          <button id="more-button" aria-expanded="false" aria-controls="more-advice">
-            <span>More draft tips</span><svg aria-hidden="true"><use href="#down"/></svg>
-          </button>
-          <div class="fold" id="more-advice" inert><div>
-            <ul>
-              <li><strong>Play by turn two.</strong> Draft enough one- and two-drops to start your plan or disrupt theirs.</li>
-              <li><strong>Watch for late enablers.</strong> A fifth-pick Aluren or Goblin Bombardment can signal an open archetype.</li>
-              <li><strong>Build in backups.</strong> If one removal spell stops your combo, draft another way to get it going.</li>
-              <li><strong>Go wide.</strong> Board wipes are scarce, so you can often commit more creatures to the board.</li>
-              <li><strong>Value three toughness.</strong> It survives much of the cheap burn and blocks small attackers well.</li>
-              <li><strong>Check your mana costs.</strong> Sol Ring can’t pay for colored one-drops. Count what it can accelerate.</li>
-            </ul>
-          </div></div>
-        </div>
       </div></div>
     </section>
     <section class="explorer" aria-labelledby="explore">

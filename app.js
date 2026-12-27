@@ -31,13 +31,6 @@ $('#primer-button').onclick = event => {
   toggle(section, !section.classList.contains('open'));
 };
 
-$('#more-button').onclick = event => {
-  const group = event.currentTarget.parentElement;
-  const expand = !group.classList.contains('open');
-  toggle(group, expand);
-  event.currentTarget.querySelector('span').textContent = expand ? 'Fewer draft tips' : 'More draft tips';
-};
-
 function showCard(index) {
   current = (index + slides.length) % slides.length;
   const name = slides[current];
