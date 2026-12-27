@@ -18,7 +18,7 @@ The site files are `index.html`, `style.css`, `app.js`, `decks.js`, `cards.js` a
 
 ## Updating the guide
 
-The three primer tips live in `index.html`. Edit the archetypes in `decks.js`. The first five names in each pipe-separated list are the featured cards. Later names are searchable support picks. Dual lands, fetch lands and triomes also match by color pair. Names must match the cube export.
+The five main primer tips and six extra tips live in `index.html`. Edit the archetypes in `decks.js`. The first five names in each pipe-separated list are the featured cards. Later names are searchable support picks. Dual lands, fetch lands and triomes also match by color pair. Names must match the cube export.
 
 Run `node tools/cards.cjs` from the project root with Node 22+ and curl to refresh the card index and download missing featured scans and art. The tool caches the export in `out/cube.json`. Rename that file before requesting a new snapshot. Review any cards that have rotated out, and update the tips and examples as needed.
 

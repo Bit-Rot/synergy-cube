@@ -17,6 +17,16 @@ async function test(engine, width) {
     const titles=()=>el('.deck:visible .name').allTextContents();
     await p.waitForTimeout(300);
     assert.equal((await titles()).length,28);
+    assert.equal(await el('.essentials li').count(),5);
+    assert.match(await el('.essentials li').first().textContent(), /first on-color dual/);
+    assert.equal((await el('#more-advice').boundingBox()).height,0);
+    await el('#more-button').tap();
+    await p.waitForTimeout(250);
+    assert.equal(await el('#more-advice li').count(),6);
+    assert.ok((await el('#more-advice').boundingBox()).height>0);
+    await el('#more-button').tap();
+    await p.waitForTimeout(250);
+    assert.equal((await el('#more-advice').boundingBox()).height,0);
     await el('#primer-button').click();
     await p.waitForTimeout(250);
     assert.equal((await el('#advice').boundingBox()).height,0);

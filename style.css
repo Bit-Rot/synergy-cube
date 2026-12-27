@@ -58,12 +58,17 @@ h2 svg {margin-top:-4px}
 .open .chevron {transform:rotate(180deg); color:var(--gold)}
 .fold {display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows var(--ease),opacity var(--ease)}
 .fold > div {overflow:hidden}
-.open .fold {grid-template-rows:1fr; opacity:1}
+.open > .fold {grid-template-rows:1fr; opacity:1}
 ul {list-style:none; padding:0; display:grid; gap:9px}
 li {position:relative; padding-left:16px; font-size:14px; line-height:1.48; color:#c1cbd6}
 li::before {left:1px;top:.57em;width:5px;height:5px}
 strong {color:#f2efe8; font-weight:650}
-.primer ul {padding:0 17px 18px}
+.primer ul {padding:0 17px 14px}
+.essentials li:first-child strong {color:var(--gold)}
+.extra-tips {border-top:1px solid #ffffff18}
+#more-button {width:100%; min-height:44px; gap:7px; color:var(--gold); font-size:14px; font-weight:600; outline-offset:-4px}
+#more-button svg {width:16px; height:16px; transition:transform var(--ease)}
+#more-button[aria-expanded=true] svg {transform:rotate(180deg)}
 .explorer {margin-top:32px}
 .explorer-head {display:flex;align-items:center; gap:10px}
 #count {font-size:12px; font-weight:600; color:#bfcad7; padding:2px 9px; border-radius:12px; background:#202a37; margin-top:-3px; white-space:nowrap}
@@ -144,7 +149,7 @@ dialog button {width:44px;height:44px; background:#ffffff15;border-radius:50%; f
   h2 .accent {width:27px;height:27px}
   #primer-button {font-size:26px;padding:23px 25px 17px}
   #primer-button .accent {width:24px;height:24px}
-  .primer ul {padding:0 26px 24px;gap:12px}
+  .primer ul {padding:0 26px 18px;gap:12px}
   li {font-size:15px; padding-left:18px}
   .explorer {margin-top:40px}
   .explorer-head {gap:14px}
@@ -168,12 +173,9 @@ dialog button {width:44px;height:44px; background:#ffffff15;border-radius:50%; f
 }
 @media (min-width:800px) {
   .hero .wrap {padding:clamp(62px,5vw,82px) 0 50px}
-  .primer ul {grid-template-columns:1fr 1fr 1.12fr; gap:0}
-  .primer li {padding-right:23px}
-  .primer li + li {border-left:1px solid #ffffff1c;padding-left:41px}
-  .primer li + li::before {left:24px}
-  .primer li:last-child {padding-right:0}
-  strong {display:block; margin-bottom:3px; font-size:16px}
+  .primer ul {grid-template-columns:1fr 1fr; column-gap:32px}
+  .essentials li:first-child {grid-column:1/-1; border-bottom:1px solid #ffffff18; padding-bottom:13px}
+  .essentials li:first-child strong {font-size:16px}
   .controls {gap:24px}
   #filter {display:none}
   #palette {display:flex; width:auto;gap:10px}
