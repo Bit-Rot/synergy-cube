@@ -9,10 +9,11 @@
   <link rel="icon" href="assets/cube.svg">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/horizon.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="cards.js"></script>
   <script defer src="decks.js"></script>
-  <script defer src="app.js?v=3"></script>
+  <script defer src="app.js?v=4"></script>
+  <script defer src="scanner.js"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -22,7 +23,8 @@
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C10 4 6 3.5 2 4v15c4-.7 8 0 10 2 2-2 6-2.7 10-2V4c-4-.5-8 0-10 2Zm0 0v15"/></symbol>
     <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10.5 5.5L12 13 1.5 7.5 12 2ZM2 12l10 5.3L22 12M2 16.5l10 5.3 10-5.3"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16 16 5.5 5.5"/></symbol>
-    <symbol id="sliders" viewBox="0 0 24 24"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M4 6.5h3l1.8-3h6.4l1.8 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4.25"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.6"/><path d="m4 18 5-5 3 3 5-6 4 4"/></symbol>
   </svg>
   <header class="hero">
     <div class="wrap">
@@ -68,17 +70,12 @@
           <input type="search" id="query" aria-label="Search by card, keyword, or archetype" placeholder="Search by card, keyword, or archetype" autocomplete="off" spellcheck="false" enterkeyhint="search">
           <button type="button" id="clear" aria-label="Clear search" hidden><svg aria-hidden="true"><use href="#close"/></svg></button>
         </div>
-        <button id="filter" aria-label="Filter by color" aria-expanded="false" aria-controls="palette"><svg aria-hidden="true"><use href="#sliders"/></svg></button>
-        <div id="palette" role="group" aria-label="Require all selected colors">
-          <span>Colors</span>
-          <div id="colors"></div>
-          <button id="reset" aria-label="Clear color filters" hidden><svg aria-hidden="true"><use href="#close"/></svg></button>
-        </div>
+        <button id="scan-card" aria-label="Scan card" aria-haspopup="dialog" title="Scan card"><svg aria-hidden="true"><use href="#camera"/></svg><span>Scan card</span></button>
       </div>
       <div id="list"></div>
       <div id="empty" hidden>
         <p>No matching archetypes</p>
-        <button id="reset-all">Clear search and filters</button>
+        <button id="reset-all">Clear search</button>
       </div>
       <noscript>Enable JavaScript to search the archetypes.</noscript>
     </section>
@@ -89,6 +86,25 @@
     <p>Unofficial fan guide to Caleb Gannon’s Powered Synergy Cube. Card images and mana symbols via Cube Cobra and Scryfall.</p>
     <p>Synergy Cube Draft Companion is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. © Wizards of the Coast LLC.</p>
   </footer>
+  <dialog id="scanner" aria-labelledby="scanner-heading">
+    <div class="viewer-head">
+      <h2 id="scanner-heading">Scan a card</h2>
+      <button id="stop-scan" aria-label="Close scanner" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div id="finder">
+      <video id="feed" muted playsinline autoplay aria-label="Camera preview"></video>
+      <canvas id="still" hidden></canvas>
+      <div class="frame" aria-hidden="true"></div>
+    </div>
+    <p id="scan-status" role="status"></p>
+    <div id="suggestions"></div>
+    <div class="scan-actions">
+      <button id="choose"><svg aria-hidden="true"><use href="#photo"/></svg>Choose photo</button>
+      <input type="file" id="card-file" accept="image/*" hidden>
+      <button id="capture"><svg aria-hidden="true"><use href="#camera"/></svg><span>Scan now</span></button>
+    </div>
+    <p class="privacy">Card images stay on this device.</p>
+  </dialog>
   <dialog id="viewer" aria-labelledby="card-name">
     <div class="viewer-head">
       <span id="card-name"></span>

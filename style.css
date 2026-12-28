@@ -68,26 +68,16 @@ strong {color:#f2efe8; font-weight:650}
 .explorer-head {display:flex;align-items:center; gap:10px}
 #count {font-size:12px; font-weight:600; color:#bfcad7; padding:2px 9px; border-radius:12px; background:#202a37; margin-top:-3px; white-space:nowrap}
 .controls {position:sticky; top:0; z-index:1; display:flex; flex-wrap:wrap; gap:9px; margin:5px -4px 6px; padding:10px 4px; background:var(--base)}
-.query, #filter {background:#121a24; border:1px solid #34404d; border-radius:10px; height:49px; color:var(--muted)}
+.query, #scan-card {background:#121a24; border:1px solid #34404d; border-radius:10px; height:49px; color:var(--muted)}
 .query {cursor:text; display:flex; align-items:center; padding-left:13px; flex:1; min-width:0; gap:10px; transition:border-color var(--ease), box-shadow var(--ease)}
 .query svg {width:20px;height:20px}
 .query:focus-within {border-color:var(--gold);box-shadow:0 0 0 3px #e9bd7e17}
 input[type=search] {flex:1; appearance:none; height:100%; font-size:16px; color:#fff; outline:0}
 input::placeholder {color:#929eae; opacity:1; font-size:14px}
 input::-webkit-search-cancel-button {display:none}
-#clear, #reset {width:40px; height:44px;flex:none}
-#filter {width:49px; color:#ced6df}
-#filter.active,#filter[aria-expanded=true] {color:var(--gold);border-color:#d1a364}
-#palette,#colors {align-items:center; color:var(--muted); font-size:14px; gap:6px}
-#colors {display:flex;gap:1px}
-#palette {display:none; width:100%}
-#palette.visible {display:flex; animation:rise var(--ease)}
-#colors button {width:clamp(34px,10.6vw,44px); height:44px; border-radius:50%}
-#colors img {width:26px;height:26px; border-radius:50%; transition:box-shadow var(--ease),transform var(--ease),opacity var(--ease)}
-#colors:has([aria-pressed=true]) [aria-pressed=false] img {opacity:.45}
-#colors [aria-pressed=true] img {box-shadow:0 0 0 3px var(--base),0 0 0 5px var(--gold)}
-#reset {color:var(--gold);width:30px}
-
+#clear {width:40px; height:44px;flex:none}
+#scan-card {width:49px; color:var(--gold); background:#211f1c; border-color:#806741; gap:10px; font-weight:600}
+#scan-card span {display:none}
 #list {display:grid;gap:10px;overflow-anchor:none}
 .deck {overflow:hidden; background:var(--card); border:1px solid var(--line);border-radius:12px; transition:border-color var(--ease),background var(--ease);animation:rise var(--ease);scroll-margin-top:85px}
 .deck.open {border-color:#9f835b}
@@ -128,6 +118,31 @@ dialog button {width:44px;height:44px; background:#ffffff15;border-radius:50%; f
 #scan img {display:block;width:100%;border-radius:4.7%}
 #prev svg {transform:rotate(90deg)}
 #next svg {transform:rotate(-90deg)}
+
+#scanner {width:min(94vw,440px); padding:14px 16px; border:1px solid var(--line); background:var(--card); border-radius:18px; max-height:95dvh; overflow:auto}
+#scanner .viewer-head {margin:0 0 10px}
+#scanner-heading {font-size:26px; padding-top:5px}
+#finder {position:relative; width:min(100%,40dvh); aspect-ratio:3/4; margin:auto; background:#080c12; border-radius:12px; overflow:hidden}
+#feed, #still {position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+#still {object-fit:contain; background:#080c12}
+.frame {display:none; position:absolute; inset:7% 9%; border:2px solid var(--gold); border-radius:5%; box-shadow:0 0 0 100vmax #03081077}
+.live .frame {display:block}
+#finder.live ~ #suggestions:empty {min-height:46px; margin-bottom:12px}
+#scan-status {color:#e3e7ed; font-size:14px; text-align:center; margin:12px auto; min-height:3em; text-wrap:balance}
+.scan-actions, #suggestions {display:flex; flex-wrap:wrap; gap:8px}
+.scan-actions button, #suggestions button {border-radius:10px; width:auto; height:auto; min-height:46px; padding:8px; font-weight:600; font-size:14px; gap:7px}
+.scan-actions button {flex:1; white-space:nowrap}
+.scan-actions svg {width:19px}
+#suggestions button {flex:1 1 100%; border:1px solid #91744e; color:var(--gold)}
+#suggestions:not(:empty) {margin-bottom:12px}
+#capture {background:var(--gold); color:var(--base)}
+#capture:disabled {opacity:.5; cursor:wait}
+.privacy {text-align:center; color:var(--muted); font-size:12px; margin-top:12px}
+@media (max-height:540px) and (orientation:landscape) {
+  #scanner {width:96vw; padding:8px 16px; max-height:98dvh}
+  #finder {float:left; width:54dvh; margin-right:16px}
+  #scan-status {min-height:0}
+}
 @keyframes rise {from {opacity:0;transform:translateY(4px)}}
 
 @media (min-width:620px) {
@@ -151,6 +166,8 @@ dialog button {width:44px;height:44px; background:#ffffff15;border-radius:50%; f
   #count {font-size:13px;padding:2px 10px}
   .controls {margin:9px -4px 12px;gap:16px}
   .query {height:52px; padding-left:17px; gap:12px}
+  #scan-card {height:52px; width:auto; padding-inline:22px}
+  #scan-card span {display:inline}
   .query svg {width:22px;height:22px}
   input::placeholder {font-size:15px}
   #list {gap:12px}
@@ -170,10 +187,6 @@ dialog button {width:44px;height:44px; background:#ffffff15;border-radius:50%; f
   .hero .wrap {padding:clamp(62px,5vw,82px) 0 50px}
   .primer ul {grid-template-columns:1fr 1fr; column-gap:32px}
   .controls {gap:24px}
-  #filter {display:none}
-  #palette {display:flex; width:auto;gap:10px}
-  #colors button {width:40px}
-  #colors img {width:28px;height:28px}
   .title {grid-template-columns: 21% 1fr auto 66px}
   .art {width:24%}
 }
@@ -197,13 +210,12 @@ dialog button {width:44px;height:44px; background:#ffffff15;border-radius:50%; f
   .name {font-size:16px}
   .title {grid-template-columns:27% 1fr 28px}
   input::placeholder {font-size:12px}
-  #palette {gap:2px}
   .meta {font-size:10.5px;gap:5px}
   .hero::before {background-position:64% 50%}
 }
 @media (hover:hover) {
+  #scan-card:hover, #suggestions button:hover {border-color:var(--gold); background:#362c20}
   a:hover, #clear:hover, dialog button:hover {color:white}
-  #colors button:hover img {transform:scale(1.12)}
   .deck:hover {border-color:#526172;background:#1a2430}
   .deck.open:hover {border-color:var(--gold)}
   .title:hover .art img {transform:scale(1.045)}

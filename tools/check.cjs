@@ -61,12 +61,48 @@ async function test(engine, width) {
     await el('#scan img').evaluate(img=>img.decode());
     await el('#dismiss').tap();
     await el('#clear').tap();
-    if(width<800) await el('#filter').tap();
-    await el('[value=U]').tap();
-    await el('[value=B]').tap();
-    assert.ok((await titles()).includes('Ninjas'));
-    assert.equal((await titles()).includes('Elves'),false);
-    await el('#reset').tap();
+    assert.equal(await el('#filter, #palette').count(),0);
+    // Deny access without asking for a real device. The photo path still runs
+    // the production worker on a known card in both engines.
+    await p.evaluate(() => {
+      Object.defineProperty(navigator,'mediaDevices',{configurable:true,value:{
+        getUserMedia:async()=>{throw new DOMException('Denied','NotAllowedError')}
+      }});
+    });
+    await el('#scan-card').tap();
+    await el('#scanner[open]').waitFor();
+    assert.match(await el('#scan-status').textContent(),/access is off/);
+    const id=await p.evaluate(()=>cards['Blood Artist'].id);
+    await el('#card-file').setInputFiles('assets/cards/'+id+'.webp');
+    await el('#scanner').waitFor({state:'hidden',timeout:20000});
+    assert.equal(await el('#query').inputValue(),'Blood Artist');
+    assert.ok((await titles()).includes('Aristocrats'));
+    await el('#clear').tap();
+    if(engine===chromium) {
+      // Feed the preview an angled card through a real MediaStream.
+      await p.evaluate(async()=>{
+        const img=new Image();
+        img.src='assets/cards/'+cards['Goblin Bombardment'].id+'.webp';
+        await img.decode();
+        const canvas=document.createElement('canvas');
+        canvas.width=960; canvas.height=1280;
+        const ctx=canvas.getContext('2d');
+        ctx.translate(480,640);
+        ctx.rotate(.06);
+        navigator.mediaDevices.getUserMedia=async()=>{
+          window.testStream=canvas.captureStream(10);
+          window.paint=setInterval(()=>ctx.drawImage(img,-380,-530,760,1060),90);
+          return window.testStream;
+        };
+      });
+      await el('#scan-card').tap();
+      await p.waitForFunction(()=>document.querySelector('#query').value==='Goblin Bombardment',null,{timeout:12000});
+      assert.equal(await p.evaluate(()=>{
+        clearInterval(window.paint);
+        return window.testStream.getVideoTracks()[0].readyState;
+      }),'ended');
+      await el('#clear').tap();
+    }
     assert.equal((await titles()).length,28);
     await p.emulateMedia({reducedMotion:'reduce'});
     const stats=await p.evaluate(async()=>{

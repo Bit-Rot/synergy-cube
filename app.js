@@ -7,11 +7,8 @@ function setHint() {
 }
 small.addEventListener('change', setHint);
 setHint();
-const palette = $('#palette');
-const filter = $('#filter');
 const viewer = $('#viewer');
 const colors = { W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green' };
-const selected = new Set();
 const normalize = text => text.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9+]+/g, ' ').trim();
 const colorWords = new Map(Object.entries(colors).map(([key, name]) => [normalize(name), key]));
 const mana = key => `<img src="assets/mana/${key}.svg" width="22" height="22" alt="${colors[key]}">`;
@@ -174,9 +171,8 @@ function update() {
   let count = 0;
   for (const entry of entries) {
     const {deck, text, panel, pool} = entry;
-    const relevant = exact ? pool.includes(exact) : words.every(w =>
+    const visible = exact ? pool.includes(exact) : words.every(w =>
       colorWords.has(w) ? deck.colors.includes(colorWords.get(w)) : text.includes(w));
-    const visible = relevant && [...selected].every(c => deck.colors.includes(c));
     panel.hidden = !visible;
     if (visible) count++;
     entry.matches = visible && term.length > 2 ? (exact ? [exact] : pool.filter(n => normalize(n).includes(term))) : [];
@@ -196,32 +192,14 @@ function update() {
   $('#empty').hidden = count > 0;
   $('#count').textContent = count === decks.length ? count : count + ' of ' + decks.length;
   $('#clear').hidden = !query.value;
-  $('#reset').hidden = !selected.size;
-  filter.classList.toggle('active', selected.size > 0);
-  for (const btn of $('#colors').children) btn.setAttribute('aria-pressed', selected.has(btn.value));
   if ($('.explorer').getBoundingClientRect().top < 0) {
     window.scrollBy(0, $('#list').getBoundingClientRect().top - controls.offsetHeight - 6);
   }
 }
 
-for (const key in colors) {
-  const button = document.createElement('button');
-  button.value = key;
-  button.setAttribute('aria-label', colors[key]);
-  button.title = 'Include ' + colors[key].toLowerCase();
-  button.innerHTML = mana(key);
-  button.onclick = () => {
-    if (selected.has(key)) selected.delete(key);
-    else selected.add(key);
-    update();
-  };
-  $('#colors').append(button);
-}
 query.oninput = update;
 $('.query').onclick = e => { if (!e.target.closest('button')) query.focus(); };
 query.onkeydown = e => { if (e.key === 'Enter') query.blur(); };
 $('#clear').onclick = () => { query.value = ''; update(); query.focus(); };
-$('#reset').onclick = () => { selected.clear(); update(); };
-$('#reset-all').onclick = () => { selected.clear(); query.value = ''; update(); query.focus(); };
-filter.onclick = () => filter.setAttribute('aria-expanded', palette.classList.toggle('visible'));
+$('#reset-all').onclick = $('#clear').onclick;
 update();
